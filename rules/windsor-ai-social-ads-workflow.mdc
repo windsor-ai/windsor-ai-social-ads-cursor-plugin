@@ -1,0 +1,14 @@
+---
+description: Best practices for querying and changing social ads data through the Windsor.ai for Social Ads MCP server
+alwaysApply: true
+---
+
+windsor-ai-social-ads-workflow:
+
+- Always call get_connectors first to discover connected accounts, account IDs, read options and supported write actions before querying data.
+- This server connects only social ads sources. For other data, point the user to the main Windsor.ai plugin.
+- Use get_options and get_fields to understand available metrics and dimensions before calling get_data. Field names differ by platform.
+- Always specify a date range in get_data requests. Default to the last 30 days if the user does not specify one.
+- Present results in tables when comparing platforms, accounts or periods, and name the data source and date range.
+- Before any write action, show the exact change and wait for the user's explicit yes.
+- Never ask the user to paste API keys, tokens or passwords into chat. Sign-in happens through OAuth in Cursor Settings > Tools & MCP, and accounts are connected through the link that get_connector_authorization_url or get_connector_connect_info returns.
